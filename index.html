@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="color-scheme" content="dark light" />
+  <title>USD ⇄ PHP Converter</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <meta name="description" content="Offline-first USD to PHP converter. Set your own rate and convert both ways." />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">💱</div>
+      <div class="titles">
+        <div class="h1">USD ⇄ PHP</div>
+        <div class="sub">Offline-first converter • PWA-ready</div>
+      </div>
+    </div>
+    <button id="installBtn" class="btn ghost" hidden>Install</button>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <label class="field">
+          <span class="label">USD amount</span>
+          <input id="usd" inputmode="decimal" autocomplete="off" placeholder="e.g., 25" />
+        </label>
+
+        <label class="field">
+          <span class="label">PHP per 1 USD</span>
+          <div class="withBtn">
+            <input id="rate" inputmode="decimal" autocomplete="off" placeholder="e.g., 56.20" />
+            <button id="saveRate" class="btn">Save</button>
+          </div>
+          <div class="hint" id="rateHint">Tip: set today’s rate (saves on this device).</div>
+        </label>
+      </div>
+
+      <div class="result">
+        <div class="k">PHP</div>
+        <div class="v" id="phpOut">—</div>
+      </div>
+
+      <div class="actions">
+        <button id="swap" class="btn ghost" title="Swap direction">Swap</button>
+        <button id="clear" class="btn ghost" title="Clear">Clear</button>
+        <button id="copy" class="btn ghost" title="Copy result">Copy</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="row">
+        <label class="field">
+          <span class="label">PHP amount</span>
+          <input id="php" inputmode="decimal" autocomplete="off" placeholder="e.g., 1,000" />
+        </label>
+
+        <div class="result small">
+          <div class="k">USD</div>
+          <div class="v" id="usdOut">—</div>
+        </div>
+      </div>
+
+      <p class="note">
+        Works offline. If you want live rates later, you can add an API call—but manual rate is more reliable for PWA offline mode.
+      </p>
+    </section>
+
+    <section class="card subtle">
+      <div class="miniGrid">
+        <div>
+          <div class="miniK">Saved rate</div>
+          <div class="miniV" id="savedRate">—</div>
+        </div>
+        <div>
+          <div class="miniK">Last updated</div>
+          <div class="miniV" id="updatedAt">—</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Made for quick conversions ✨</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
